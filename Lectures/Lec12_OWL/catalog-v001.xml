@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<catalog prefer="public" xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog">
+    <group id="Folder Repository, directory=, recursive=true, Auto-Update=true, version=2" prefer="public">
+        <uri id="Automatically generated entry, Timestamp=1795686438952" name="http://www.semanticweb.org/hfani/ontologies/movision/" uri="movision.owl"/>
+        <uri id="Automatically generated entry, Timestamp=1795686438952" name="https://www.omg.org/spec/LCC/Countries/ISO3166-1-CountryCodes/" uri="ISO3166-1-CountryCodes.rdf"/>
+    </group>
+</catalog>

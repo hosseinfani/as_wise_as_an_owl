@@ -1,0 +1,375 @@
+\documentclass[sigconf]{acmart}
+% Cleaning
+\pagestyle{fancy} % removes running headers
+\settopmatter{printacmref=false} % Removes citation information below abstract
+\renewcommand\footnotetextcopyrightpermission[1]{} % removes footnote with conference information in first column
+\pagestyle{plain} % removes running headers
+\fancyhead{}
+\settopmatter{printacmref=false, printfolios=false}
+% Copyright
+\setcopyright{none}
+% \setcopyright{acmcopyright}
+% \setcopyright{acmlicensed}
+% \setcopyright{rightsretained}
+% \setcopyright{usgov}
+% \setcopyright{usgovmixed}
+% \setcopyright{cagov}
+% \setcopyright{cagovmixed}
+\settopmatter{printacmref=false} % Removes citation information below abstract
+\acmDOI{}
+
+\usepackage{booktabs} % For formal tables
+\usepackage{url}
+\usepackage{algorithm}
+\usepackage[noend]{algpseudocode}
+\algtext*{EndWhile}% Remove "end while" text
+\algtext*{EndIf}% Remove "end if" text
+%\usepackage{flexisym}
+
+\setlength{\parskip}{0pt}
+\setlength{\parsep}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\topskip}{0pt}
+\setlength{\topmargin}{0pt}
+\setlength{\topsep}{0pt}
+\setlength{\partopsep}{0pt}
+%\linespread{0.95}
+\usepackage{mdwlist}
+\usepackage{amsmath}
+
+% ---- Added for the Semantic Web sample: code listings and class tree ----
+\usepackage{listings}
+\usepackage{forest}
+\lstdefinelanguage{Turtle}{
+  morekeywords={@prefix,a},
+  sensitive=true, morecomment=[l]{\#}, morestring=[b]",
+}
+\lstdefinelanguage{SPARQL}{
+  morekeywords={PREFIX,SELECT,WHERE,FILTER,ORDER,BY,GROUP,HAVING,COUNT,AS,
+    DESC,INSERT,DELETE,DATA,a},
+  sensitive=true, morecomment=[l]{\#}, morestring=[b]",
+}
+\lstset{
+  basicstyle=\ttfamily\scriptsize,
+  keywordstyle=\color{blue!60!black}\bfseries,
+  stringstyle=\color{red!60!black},
+  commentstyle=\color{green!40!black}\itshape,
+  frame=tb, columns=fullflexible, keepspaces=true,
+  breaklines=true, showstringspaces=false, captionpos=b,
+  aboveskip=6pt, belowskip=4pt,
+}
+\newcommand{\cls}[1]{\texttt{#1}} % class and property names
+\emergencystretch=2em % avoids overfull lines caused by long monospaced names
+% -------------------------------------------------------------------------
+
+\begin{document}
+\title{Security Incident Information System: A Semantic Web Approach}\titlenote{Link to Github or an online repo}
+
+\author{Kousar Malekinasab}
+\affiliation{
+  \institution{University of Victoria}
+%   \streetaddress{P.O. Box 1212}
+%   \city{Toronto}
+%   \state{ON}
+  \country{Canada}
+%   \postcode{43017-6221}
+}
+\email{kovvy@uvic.ca }
+\author{Hossein Fani}
+% \authornotemark[1]
+\orcid{0000-0002-6033-6564}
+\affiliation{
+ \institution{University of Victoria}
+%   \city{Fredericton}
+%   \state{NB}
+  \country{Canada}
+}\email{hfani@uvic.ca}
+
+\begin{abstract}
+{\color{blue}This is a \textit{sample} proposed method for your proposal. The sections and subsections are \textit{by no means} fixed and should be indeed changed or customized according to the proposal. The codebase, along with the installation and execution instructions as well as software artifacts, can be obtained under cc-by-nc-sa-4.0 license at https://github.com/**.}
+
+Campus security notifications are written as free text, and each one is formatted differently. This makes it hard to answer simple questions such as ``where do incidents happen most often?'' or ``has this person been involved before?''. We propose the Security Incident Ontology (SIO), a light-weight OWL~2 ontology that describes an incident as an event with a type, a place, a time, and the people involved. SIO reuses the Event, OWL-Time, FOAF, and WGS84 Geo vocabularies. We show how new incidents are added to the knowledge graph, how existing triples are updated, and how the graph is queried with SPARQL.
+\end{abstract}
+
+\keywords{Semantic Web, Ontology, OWL 2, SPARQL, Knowledge Graph, Security Incident}
+\maketitle
+
+
+\section{Problem Definition}
+Our goal is to build a knowledge graph of security incidents on a university campus. The campus security office emails a notification for each incident. A notification tells what happened, where and when, who was involved, and how it ended (e.g., the subject fled or was arrested). These notifications are plain text, so a computer cannot easily search, aggregate, or link them~\cite{fani2015sio}.
+
+We want a shared, machine-readable model so that the security office, students, and other applications can ask questions over all incidents. Formally, given a set of incident reports $R=\{r_1,\dots,r_n\}$, we want to build an RDF graph $G$ of triples $\langle s,p,o\rangle$ whose vocabulary is defined by an ontology $O$, such that the following \emph{competency questions} (CQs) can be answered by SPARQL queries over $G$:
+
+\begin{description*}
+  \item[CQ1:] Which incidents happened after a given date, and of what type?
+  \item[CQ2:] Which campus locations have the most incidents?
+  \item[CQ3:] Which subjects were involved in more than one incident?
+  \item[CQ4:] Which incidents involved a weapon, and which one?
+\end{description*}
+
+\section{Proposed Ontology}\label{approach}
+We build SIO in Prot\'eg\'e~\cite{protege} using OWL~2~\cite{owl2} and store it in Turtle syntax. Instead of defining every concept from scratch, we reuse existing vocabularies (Table~\ref{tab:prefixes}). Following Fani and Bagheri~\cite{fani2015sio}, an incident is a kind of \cls{event:Event} from the Event Ontology~\cite{eventontology}, which already provides properties for the place, time, agents, and factors of an event. Figure~\ref{fig:hierarchy} shows the class hierarchy. The three main entity sets are explained below.
+
+\begin{table}[t]
+\caption{Namespaces used in SIO.}
+\label{tab:prefixes}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Prefix} & \textbf{Vocabulary} \\
+\midrule
+\texttt{sio:}   & Our ontology, \texttt{http://example.org/sio\#} \\
+\texttt{event:} & Event Ontology~\cite{eventontology} \\
+\texttt{time:}  & OWL-Time~\cite{owltime} \\
+\texttt{foaf:}  & Friend of a Friend~\cite{foaf} \\
+\texttt{geo:}   & W3C WGS84 Geo Positioning \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\begin{forest}
+  for tree={draw, rounded corners, font=\small\ttfamily, grow'=0,
+    parent anchor=east, child anchor=west, anchor=west,
+    inner sep=2pt,
+    edge path={\noexpand\path[\forestoption{edge}]
+      (!u.parent anchor) -- +(6pt,0) |- (.child anchor)\forestoption{edge label};},
+    l sep=12pt, s sep=3pt}
+  [owl:Thing, fill=black!8
+    [event:Event, fill=black!8
+      [sio:SecurityIncident
+        [sio:Assault
+          [sio:AssaultWithWeapon]
+          [sio:SexualAssault]]
+        [sio:Robbery]
+        [sio:IndecentExposure]
+        [sio:Voyeurism]]]
+    [foaf:Person, fill=black!8
+      [sio:Subject]
+      [sio:Victim]]
+    [geo:SpatialThing, fill=black!8
+      [sio:Location]]
+    [time:Instant, fill=black!8]
+    [sio:Weapon]]
+\end{forest}
+\caption{Class hierarchy of SIO. Grey classes are reused.}
+\label{fig:hierarchy}
+\end{figure*}
+
+\subsection{First Main Entity Set as Class C1: SecurityIncident}
+The key class of the ontology is \cls{sio:SecurityIncident}, defined as an event that threatens the safety of people or property. It is a subclass of \cls{event:Event}, so every incident inherits the event properties \cls{event:place}, \cls{event:time}, \cls{event:agent}, and \cls{event:factor}. The incident types are subclasses of it: \cls{Assault} (with subclasses \cls{AssaultWithWeapon} and \cls{SexualAssault}), \cls{Robbery}, \cls{IndecentExposure}, and \cls{Voyeurism}. The datatype property \cls{sio:postState} records how
+the incident ended (e.g., \texttt{"fled"} or \texttt{"arrested"}), and the symmetric object property \cls{sio:relatedTo} links related incidents.
+
+A weapon used in an incident is modelled with the class \cls{sio:Weapon} and the property \cls{sio:weapon}, a sub-property of \cls{event:factor}. We also add two axioms beyond plain subclassing:
+\begin{itemize*}
+  \item \textbf{Disjointness:} an incident cannot be both a \cls{Robbery} and an \cls{IndecentExposure}.
+  \item \textbf{Defined class:}
+        $\cls{ArmedIncident} \equiv \exists\,\cls{weapon}.\cls{Weapon}$;
+        a reasoner classifies every incident with a weapon as armed.
+\end{itemize*}
+Listing~\ref{lst:c1} shows part of the definition of C1.
+
+\begin{lstlisting}[language=Turtle, caption={Definition of C1 (excerpt).}, label=lst:c1]
+sio:SecurityIncident a owl:Class ;
+    rdfs:subClassOf event:Event .
+sio:Assault a owl:Class ; rdfs:subClassOf sio:SecurityIncident .
+sio:AssaultWithWeapon a owl:Class ; rdfs:subClassOf sio:Assault .
+sio:Robbery owl:disjointWith sio:IndecentExposure .
+
+sio:weapon a owl:ObjectProperty ;
+    rdfs:subPropertyOf event:factor ;
+    rdfs:domain sio:SecurityIncident ; rdfs:range sio:Weapon .
+sio:relatedTo a owl:ObjectProperty, owl:SymmetricProperty .
+
+sio:ArmedIncident a owl:Class ;
+    owl:equivalentClass [ a owl:Restriction ;
+        owl:onProperty sio:weapon ; owl:someValuesFrom sio:Weapon ] .
+\end{lstlisting}
+
+\subsection{Second Main Entity Set as Class C2: Subject and Victim}
+The second main entity set describes the people involved in an incident. \cls{sio:Subject} is the person who initiates the incident and \cls{sio:Victim} is the person who is directly harmed. Both are subclasses of \cls{foaf:Person}, so any FOAF property (e.g., \cls{foaf:name}) can be used for them. They are linked to an incident by \cls{sio:hasSubject} and \cls{sio:hasVictim}, which are sub-properties of \cls{event:agent}. Hence, a query for the agents of an event returns both the subject and the victim. A subject also has descriptive datatype properties that are often given in notifications: \cls{sio:height} (functional, in cm) and \cls{sio:hairColor}. Table~\ref{tab:properties} summarizes the properties of C1 and C2.
+
+\begin{table}[t]
+\caption{Main SIO properties (O: object, D: datatype).}
+\label{tab:properties}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Property} & & \textbf{Domain} & \textbf{Range} \\
+\midrule
+\cls{hasSubject} & O & \cls{SecurityIncident} & \cls{Subject} \\
+\cls{hasVictim}  & O & \cls{SecurityIncident} & \cls{Victim} \\
+\cls{weapon}     & O & \cls{SecurityIncident} & \cls{Weapon} \\
+\cls{relatedTo}  & O & \cls{SecurityIncident} & \cls{SecurityIncident} \\
+\cls{postState}  & D & \cls{SecurityIncident} & \cls{xsd:string} \\
+\cls{height}     & D & \cls{Subject} & \cls{xsd:decimal} \\
+\cls{hairColor}  & D & \cls{Subject} & \cls{xsd:string} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Third Main Entity Set as Class C3: Location and Time}
+Given that every incident happens at a place and a time, the third main entity set models \emph{where} and \emph{when}. \cls{sio:Location} is a subclass of \cls{geo:SpatialThing} and has a human-readable \cls{rdfs:label} and coordinates \cls{geo:lat} and \cls{geo:long}, which allow incidents to be shown on a map. Time is not redefined; we use \cls{time:Instant} from OWL-Time~\cite{owltime} with the property \cls{time:inXSDDateTime}. An incident is connected to them with the reused properties \cls{event:place} and \cls{event:time}. Listing~\ref{lst:c3} shows one location and one time instant.
+
+\begin{lstlisting}[language=Turtle, caption={Instances of C3.}, label=lst:c3]
+sio:parkingLotB a sio:Location ;
+    rdfs:label "Parking lot B"@en ;
+    geo:lat "42.3021"^^xsd:decimal ;
+    geo:long "-83.0689"^^xsd:decimal .
+sio:t1 a time:Instant ;
+    time:inXSDDateTime "2026-09-14T22:15:00"^^xsd:dateTime .
+\end{lstlisting}
+
+Our initial knowledge graph contains three incidents (a \cls{Robbery}, an \cls{AssaultWithWeapon}, and an \cls{IndecentExposure}), two locations, two subjects, two victims, and one weapon, for 103 triples in total.
+
+\section{Main SPARQL Statements}
+All statements use SPARQL~1.1~\cite{sparql} and were run on the knowledge graph with the following prefixes (omitted from the listings below):
+
+\begin{lstlisting}[language=SPARQL]
+PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:   <http://www.w3.org/2001/XMLSchema#>
+PREFIX time:  <http://www.w3.org/2006/time#>
+PREFIX event: <http://purl.org/NET/c4dm/event.owl#>
+PREFIX sio:   <http://example.org/sio#>
+\end{lstlisting}
+
+\subsection{New Triples}
+When a new notification arrives, its facts are added to the graph with \texttt{INSERT DATA}. Listing~\ref{lst:insert} adds a new \cls{Voyeurism} incident in Parking lot B, together with its time instant and a new victim. The subject is an existing individual (\cls{subject2}), so the new incident is immediately connected to the rest of the graph. This statement adds 9 triples.
+
+\begin{lstlisting}[language=SPARQL, caption={Adding a new incident.}, label=lst:insert]
+INSERT DATA {
+  sio:t4 a time:Instant ;
+         time:inXSDDateTime "2026-11-03T20:30:00"^^xsd:dateTime .
+  sio:victim3 a sio:Victim .
+  sio:incident4 a sio:Voyeurism ;
+      event:place    sio:parkingLotB ;
+      event:time     sio:t4 ;
+      sio:hasSubject sio:subject2 ;
+      sio:hasVictim  sio:victim3 ;
+      sio:postState  "fled" .
+}
+\end{lstlisting}
+
+\subsection{Update to Triples}
+SPARQL has no single \texttt{UPDATE} keyword; an update is a
+\texttt{DELETE} of old triples and an \texttt{INSERT} of new ones in the
+same statement. Suppose the security office reports that
+\cls{subject1} has been arrested. Listing~\ref{lst:update} changes the
+\cls{postState} of every incident of \cls{subject1} from \texttt{"fled"}
+to \texttt{"arrested"}. Two triples (for \cls{incident1} and
+\cls{incident3}) are replaced.
+
+\begin{lstlisting}[language=SPARQL, caption={Updating the state of incidents.}, label=lst:update]
+DELETE { ?i sio:postState "fled" }
+INSERT { ?i sio:postState "arrested" }
+WHERE  { ?i sio:hasSubject sio:subject1 ;
+            sio:postState  "fled" . }
+\end{lstlisting}
+
+Updates can also derive new links from existing triples.
+Listing~\ref{lst:link} connects every pair of incidents that share the same subject with \cls{sio:relatedTo}. It adds 4 new triples, e.g., \cls{incident1}~\cls{relatedTo}~\cls{incident3}.
+
+\begin{lstlisting}[language=SPARQL, caption={Linking incidents with the same subject.}, label=lst:link]
+INSERT { ?a sio:relatedTo ?b }
+WHERE  { ?a sio:hasSubject ?s .
+         ?b sio:hasSubject ?s .
+         FILTER (?a != ?b) }
+\end{lstlisting}
+
+\subsection{Query the Knowledge Graph}
+Given the updated graph (116 triples), we answer each competency question with one \texttt{SELECT} query. Listing~\ref{lst:q1} answers CQ1. The property path \texttt{rdfs:subClassOf*} keeps only types that are direct
+or indirect subclasses of \cls{SecurityIncident}, and the property paths \texttt{event:place/\allowbreak rdfs:label} and \texttt{event:time/\allowbreak time:inXSDDateTime} follow two edges in one step. The result is in Table~\ref{tab:q1}.
+
+\begin{lstlisting}[language=SPARQL, caption={CQ1: incidents since 1 October 2026.}, label=lst:q1]
+SELECT ?incident ?type ?place ?when WHERE {
+  ?incident a ?type ;
+            event:place/rdfs:label ?place ;
+            event:time/time:inXSDDateTime ?when .
+  ?type rdfs:subClassOf* sio:SecurityIncident .
+  FILTER (?when >= "2026-10-01T00:00:00"^^xsd:dateTime)
+} ORDER BY ?when
+\end{lstlisting}
+
+\begin{table}[t]
+\caption{Result of the CQ1 query (Listing~\ref{lst:q1}).}
+\label{tab:q1}
+\footnotesize
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{?incident} & \textbf{?type} & \textbf{?place} & \textbf{?when} \\
+\midrule
+incident2 & AssaultWithWeapon & Library entr. & 2026-10-02 \\
+incident3 & IndecentExposure  & Library entr. & 2026-10-21 \\
+incident4 & Voyeurism         & Parking lot B & 2026-11-03 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Listings~\ref{lst:q2} and~\ref{lst:q3} use aggregation to answer CQ2 and CQ3, and Listing~\ref{lst:q4} answers CQ4. Their results are summarized in Table~\ref{tab:q234}. Note that \cls{subject2} appears in the result of CQ3 only because of the new incident inserted in Listing~\ref{lst:insert}.
+
+\begin{lstlisting}[language=SPARQL, caption={CQ2: number of incidents per location.}, label=lst:q2]
+SELECT ?place (COUNT(?incident) AS ?total) WHERE {
+  ?incident event:place/rdfs:label ?place .
+} GROUP BY ?place ORDER BY DESC(?total)
+\end{lstlisting}
+
+\begin{lstlisting}[language=SPARQL, caption={CQ3: subjects with more than one incident.}, label=lst:q3]
+SELECT ?subject ?hair (COUNT(?incident) AS ?n) WHERE {
+  ?incident sio:hasSubject ?subject .
+  ?subject  sio:hairColor  ?hair .
+} GROUP BY ?subject ?hair
+  HAVING (COUNT(?incident) > 1)
+\end{lstlisting}
+
+\begin{lstlisting}[language=SPARQL, caption={CQ4: incidents with a weapon.}, label=lst:q4]
+SELECT ?incident ?type ?w WHERE {
+  ?incident a ?type ;
+            sio:weapon/rdfs:label ?w .
+} ORDER BY ?incident
+\end{lstlisting}
+
+\begin{table}[t]
+\caption{Results of the CQ2--CQ4 queries.}
+\label{tab:q234}
+\footnotesize
+\begin{tabular}[t]{@{}lr@{}}
+\multicolumn{2}{@{}l}{\textbf{CQ2} (Listing~\ref{lst:q2})} \\
+\toprule
+\textbf{?place} & \textbf{?total} \\
+\midrule
+Library main entrance & 2 \\
+Parking lot B         & 2 \\
+\bottomrule
+\end{tabular}
+
+\medskip
+\begin{tabular}[t]{@{}llr@{}}
+\multicolumn{3}{@{}l}{\textbf{CQ3} (Listing~\ref{lst:q3})} \\
+\toprule
+\textbf{?subject} & \textbf{?hair} & \textbf{?n} \\
+\midrule
+subject1 & brown & 2 \\
+subject2 & black & 2 \\
+\bottomrule
+\end{tabular}
+
+\medskip
+\begin{tabular}[t]{@{}lll@{}}
+\multicolumn{3}{@{}l}{\textbf{CQ4} (Listing~\ref{lst:q4})} \\
+\toprule
+\textbf{?incident} & \textbf{?type} & \textbf{?w} \\
+\midrule
+incident1 & Robbery           & knife \\
+incident2 & AssaultWithWeapon & knife \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+CQ4 can also be answered by reasoning instead of a graph pattern: with an OWL reasoner enabled, the query \lstinline[basicstyle=\ttfamily\small]|SELECT ?i WHERE { ?i a sio:ArmedIncident }| returns the same two incidents, although no individual is explicitly typed as
+\cls{ArmedIncident}.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{bibliography.bib}
+
+\end{document}

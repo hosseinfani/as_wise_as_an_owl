@@ -1,0 +1,758 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns:dc="http://purl.org/dc/elements/1.1/"
+   xmlns:j.1="http://www.ontologydesignpatterns.org/schemas/cpannotationschema.owl#"
+   xmlns:owl="http://www.w3.org/2002/07/owl#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+>
+  <rdf:Description rdf:about="https://w3id.org/MON/person.owl#personalMailbox">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">personal mailbox</rdfs:label>
+    <rdfs:domain rdf:resource="https://w3id.org/MON/person.owl#Person"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#anyURI"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/MON/person.owl#hasGender">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">has gender</rdfs:label>
+    <rdfs:domain rdf:resource="https://w3id.org/MON/person.owl#Person"/>
+    <rdfs:range rdf:resource="https://w3id.org/MON/person.owl#Sex"/>
+    <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isClassifiedBy"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/MON/person.owl#maidenName">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">maiden name</rdfs:label>
+    <rdfs:comment xml:lang="en">The original surname of a married woman who uses her husband's surname name after marriage.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://w3id.org/MON/person.owl#Person"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/MON/person.owl#livesIn">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">lives in</rdfs:label>
+    <rdfs:comment xml:lang="en">It is used to connect a Person with the Place where s/he currently lives in.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://w3id.org/MON/person.owl#Person"/>
+    <rdfs:range rdf:resource="https://w3id.org/MON/spatial.owl#SpatialThing"/>
+    <rdfs:subPropertyOf rdf:resource="https://w3id.org/MON/spatial.owl#hasPlace"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/MON/person.owl#stepparentOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">stepparent of</rdfs:label>
+    <rdfs:comment xml:lang="en">Mother's spouse or father's spouse.</rdfs:comment>
+    <rdfs:subPropertyOf rdf:resource="https://w3id.org/MON/person.owl#hasRelationshipWith"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/MON/person.owl#parentOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">parent of</rdfs:label>
+    <rdfs:domain rdf:resource="https://w3id.org/MON/person.owl#Person"/>
+    <rdfs:range rdf:resource="https://w3id.org/MON/person.owl#Person"/>
+    <rdfs:subPropertyOf rdf:resource="https://w3id.org/MON/person.owl#hasRelationshipWith"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/MON/person.owl#wifeOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">wife of</rdfs:label>
+    <rdfs:domain rdf:resource="https://w3id.org/MON/person.owl#Female"/>
+    <rdfs:subPropertyOf rdf:resource="https://w3id.org/MON/person.owl#spouseOf"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/MON/person.owl#phone">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">phone number</rdfs:label>
+    <rdfs:domain rdf:resource="https://w3id.org/MON/person.owl#Person"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n30d5f4631326403eb2da8709c3249729b1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:hasValue rdf:resource="https://w3id.org/MON/person.owl#Female"/>
+    <owl:onProperty rdf:resource="https://w3id.org/MON/person.owl#hasGender"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/MON/person.owl#colleagueOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#SymmetricProperty"/>
+    <rdfs:label xml:lang="en">colleague of</rdfs:label>
+    <rdfs:domain rdf:resource="https://w3id.org/MON/person.owl#Person"/>
+    <rdfs:range rdf:resource="https://w3id.org/MON/person.owl#Person"/>
+    <rdfs:subPropertyOf rdf:resource="https://w3id.org/MON/person.owl#hasRelationshipWith"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/MON/person.owl#fatherInLaw">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">father in law of</rdfs:label>
+    <rdfs:comment xml:lang="en">A father-in-law is the father of a person's spouse.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://w3id.org/MON/person.owl#Male"/>
+    <rdfs:subPropertyOf rdf:resource="https://w3id.org/MON/person.owl#parentInLaw"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/MON/person.owl#daughterInLawOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">daughter in law of</rdfs:label>
+    <rdfs:domain rdf:resource="https://w3id.org/MON/person.owl#Female"/>
+    <rdfs:subPropertyOf rdf:resource="https://w3id.org/MON/person.owl#childInLawOf"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/MON/person.owl#husbandOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">husband of</rdfs:label>
+    <rdfs:domain rdf:resource="https://w3id.org/MON/person.owl#Male"/>
+    <rdfs:subPropertyOf rdf:resource="https://w3id.org/MON/person.owl#spouseOf"/>
+    <owl:inverseOf rdf:resource="https://w3id.org/MON/person.owl#wifeOf"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/MON/person.owl#nickname">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">nickname</rdfs:label>
+    <rdfs:comment xml:lang="en">A familiar name given to a person or thing instead of or as well as the real name.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://w3id.org/MON/person.owl#Person"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/MON/person.owl#grandparentOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">grandparent of</rdfs:label>
+    <rdfs:domain rdf:resource="https://w3id.org/MON/person.owl#Person"/>
+    <rdfs:range rdf:resource="https://w3id.org/MON/person.owl#Person"/>
+    <rdfs:subPropertyOf rdf:resource="https://w3id.org/MON/person.owl#hasRelationshipWith"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/MON/person.owl#Female">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://w3id.org/MON/person.owl#Sex"/>
+    <rdfs:label xml:lang="en">Female</rdfs:label>
+    <rdfs:subClassOf rdf:nodeID="n30d5f4631326403eb2da8709c3249729b1"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/MON/person.owl#Person"/>
+    <owl:disjointWith rdf:resource="https://w3id.org/MON/person.owl#Male"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/MON/person.owl#deathDate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label xml:lang="en">death date</rdfs:label>
+    <rdfs:domain rdf:resource="https://w3id.org/MON/person.owl#Person"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/MON/person.owl#hasHometown">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">has hometown</rdfs:label>
+    <rdfs:comment xml:lang="en">It is used to connect a Person with a town where s/he grew up.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://w3id.org/MON/person.owl#Person"/>
+    <rdfs:range rdf:resource="https://w3id.org/MON/spatial.owl#City"/>
+    <rdfs:subPropertyOf rdf:resource="https://w3id.org/MON/spatial.owl#hasPlace"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/MON/action.owl#Agent">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:disjointWith rdf:resource="https://w3id.org/MON/person.owl#Sex"/>
+    <owl:disjointWith rdf:resource="https://w3id.org/MON/spatial.owl#City"/>
+    <owl:disjointWith rdf:resource="https://w3id.org/MON/spatial.owl#SpatialThing"/>
+    <owl:disjointWith rdf:resource="https://w3id.org/MON/time.owl#TemporalEntity"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/MON/person.owl#fatherOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">father of</rdfs:label>
+    <rdfs:domain rdf:resource="https://w3id.org/MON/person.owl#Male"/>
+    <rdfs:subPropertyOf rdf:resource="https://w3id.org/MON/person.owl#parentOf"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/MON/person.owl#uncleOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">uncle of</rdfs:label>
+    <rdfs:domain rdf:resource="https://w3id.org/MON/person.owl#Male"/>
+    <rdfs:range rdf:resource="https://w3id.org/MON/person.owl#Person"/>
+    <rdfs:subPropertyOf rdf:resource="https://w3id.org/MON/person.owl#hasRelationshipWith"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/MON/person.owl#Sex">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Sex</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Concept"/>
+    <owl:disjointWith rdf:resource="https://w3id.org/MON/spatial.owl#City"/>
+    <owl:disjointWith rdf:resource="https://w3id.org/MON/spatial.owl#SpatialThing"/>
+    <owl:disjointWith rdf:resource="https://w3id.org/MON/time.owl#TemporalEntity"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/MON/person.owl#birthDate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label xml:lang="en">birth date</rdfs:label>
+    <rdfs:domain rdf:resource="https://w3id.org/MON/person.owl#Person"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/MON/person.owl#stepmotherOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">stepmother of</rdfs:label>
+    <rdfs:comment xml:lang="en">Father's spouse</rdfs:comment>
+    <rdfs:domain rdf:resource="https://w3id.org/MON/person.owl#Female"/>
+    <rdfs:subPropertyOf rdf:resource="https://w3id.org/MON/person.owl#stepparentOf"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n30d5f4631326403eb2da8709c3249729b7">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+    <owl:distinctMembers rdf:nodeID="n30d5f4631326403eb2da8709c3249729b8"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/MON/person.owl#closeFriendOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#SymmetricProperty"/>
+    <rdfs:label xml:lang="en">close friend of</rdfs:label>
+    <rdfs:domain rdf:resource="https://w3id.org/MON/person.owl#Person"/>
+    <rdfs:range rdf:resource="https://w3id.org/MON/person.owl#Person"/>
+    <rdfs:subPropertyOf rdf:resource="https://w3id.org/MON/person.owl#hasRelationshipWith"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/MON/person.owl#friendOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#SymmetricProperty"/>
+    <rdfs:label xml:lang="en">friend of</rdfs:label>
+    <rdfs:domain rdf:resource="https://w3id.org/MON/person.owl#Person"/>
+    <rdfs:range rdf:resource="https://w3id.org/MON/person.owl#Person"/>
+    <rdfs:subPropertyOf rdf:resource="https://w3id.org/MON/person.owl#hasRelationshipWith"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/MON/person.owl#engagedTo">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#SymmetricProperty"/>
+    <rdfs:label xml:lang="en">engaged to</rdfs:label>
+    <rdfs:domain rdf:resource="https://w3id.org/MON/person.owl#Person"/>
+    <rdfs:range rdf:resource="https://w3id.org/MON/person.owl#Person"/>
+    <rdfs:subPropertyOf rdf:resource="https://w3id.org/MON/person.owl#hasRelationshipWith"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/MON/person.owl#lifePartnerOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#SymmetricProperty"/>
+    <rdfs:label xml:lang="en">life partner of</rdfs:label>
+    <rdfs:domain rdf:resource="https://w3id.org/MON/person.owl#Person"/>
+    <rdfs:range rdf:resource="https://w3id.org/MON/person.owl#Person"/>
+    <rdfs:subPropertyOf rdf:resource="https://w3id.org/MON/person.owl#hasRelationshipWith"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/MON/person.owl#grandsonOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">grandson of</rdfs:label>
+    <rdfs:domain rdf:resource="https://w3id.org/MON/person.owl#Male"/>
+    <rdfs:subPropertyOf rdf:resource="https://w3id.org/MON/person.owl#grandchildOf"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/MON/person.owl#Person">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Person</rdfs:label>
+    <rdfs:comment xml:lang="en">A human being regarded as an individual.</rdfs:comment>
+    <rdfs:subClassOf rdf:nodeID="n30d5f4631326403eb2da8709c3249729b3"/>
+    <rdfs:subClassOf rdf:nodeID="n30d5f4631326403eb2da8709c3249729b4"/>
+    <rdfs:subClassOf rdf:nodeID="n30d5f4631326403eb2da8709c3249729b5"/>
+    <rdfs:subClassOf rdf:nodeID="n30d5f4631326403eb2da8709c3249729b6"/>
+    <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Person"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/MON/action.owl#Agent"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n30d5f4631326403eb2da8709c3249729b9">
+    <rdf:first rdf:resource="https://w3id.org/MON/person.owl#Male"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/MON/person.owl#hasRelationshipWith">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">has relationship with</rdfs:label>
+    <rdfs:domain rdf:resource="https://w3id.org/MON/person.owl#Person"/>
+    <rdfs:range rdf:resource="https://w3id.org/MON/person.owl#Person"/>
+    <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#associatedWith"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/MON/person.owl#livesWith">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#SymmetricProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+    <rdfs:label xml:lang="en">lives with</rdfs:label>
+    <rdfs:domain rdf:resource="https://w3id.org/MON/person.owl#Person"/>
+    <rdfs:range rdf:resource="https://w3id.org/MON/person.owl#Person"/>
+    <rdfs:subPropertyOf rdf:resource="https://w3id.org/MON/person.owl#hasRelationshipWith"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/MON/person.owl">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+    <dc:description rdf:resource="https://raw.githubusercontent.com/luigi-asprino/MON/main/src/Person.png"/>
+    <dc:description xml:lang="en">A &lt;tt&gt;person:Person&lt;/tt&gt; is defined as an agent having a gender (i.e. an individual of the class &lt;tt&gt;person:Sex&lt;/tt&gt;), a residence (i.e. a &lt;tt&gt;spatial:Residence&lt;/tt&gt;), a birth place (i.e. a &lt;tt&gt;spatial:City&lt;/tt&gt;), and an hometown (i.e. a &lt;tt&gt;spatial:City&lt;/tt&gt;).
+Persons are specialized in  &lt;tt&gt;person:Male&lt;/tt&gt; (defined as the persons having &lt;tt&gt;person:Male&lt;/tt&gt; as value of the property &lt;tt&gt;person:hasGender&lt;/tt&gt;, note that &lt;tt&gt;person:Male&lt;/tt&gt; and &lt;tt&gt;person:Female&lt;/tt&gt; are defined both as classes and as individuals of the class &lt;tt&gt;person:Gender&lt;/tt&gt;.) and  &lt;tt&gt;person:Female&lt;/tt&gt; (defined as the persons having &lt;tt&gt;person:Female&lt;/tt&gt; as value of the property &lt;tt&gt;person:hasGender&lt;/tt&gt;).
+Interestingly, the ontology gives the opportunity of defining other genders.
+The ontology also defines a hierarchy of relations among persons. The hierarchy is inspired to &lt;a href="http://vocab.org/relationship/"&gt;Relationship Vocabulary&lt;/a&gt;.
+The top property of this hierarchy is &lt;tt&gt;person:hasRelationshipWith&lt;/tt&gt; that relates two persons having any kind of relationship.
+This property is specialized by forty sub-properties (e.g. &lt;tt&gt;person:childOf&lt;/tt&gt;, &lt;tt&gt;person:worksWith&lt;/tt&gt;).
+The domain and range  of the sub-properties is also specialized where needed.
+For example the domain of &lt;tt&gt;person:brotherOf&lt;/tt&gt; is &lt;tt&gt;person:Male&lt;/tt&gt;, whereas  the domain of &lt;tt&gt;person:sisterOf&lt;/tt&gt; is &lt;tt&gt;person:Female&lt;/tt&gt;.
+The ontology also defines proper inverse relation among the properties of the hierarchy.
+For example, &lt;tt&gt;person:grandparentOf&lt;/tt&gt; is defined as the inverse of &lt;tt&gt;person:grandchildOf&lt;/tt&gt;.
+The relationship properties are reported in the following table.
+
+&lt;style type="text/css"&gt;
+.tg  {border-collapse:collapse;border-spacing:0;}
+.tg td{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;
+  overflow:hidden;padding:10px 5px;word-break:normal;}
+.tg th{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;
+  font-weight:normal;overflow:hidden;padding:10px 5px;word-break:normal;}
+.tg .tg-amwm{font-weight:bold;text-align:center;vertical-align:top}
+.tg .tg-7zrl{text-align:left;vertical-align:bottom}
+.tg .tg-0lax{text-align:left;vertical-align:top}
+&lt;/style&gt;
+&lt;table class="tg"&gt;
+&lt;thead&gt;
+  &lt;tr&gt;
+    &lt;th class="tg-amwm"&gt;Property&lt;/th&gt;
+    &lt;th class="tg-amwm"&gt;Domain&lt;/th&gt;
+    &lt;th class="tg-amwm"&gt;Range&lt;/th&gt;
+    &lt;th class="tg-amwm"&gt;SubPropertyOf&lt;/th&gt;
+  &lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+  &lt;tr&gt;
+    &lt;td class="tg-7zrl"&gt;auntOf&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Female&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Person&lt;/td&gt;
+    &lt;td class="tg-0lax"&gt;hasRelationshipWith&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td class="tg-7zrl"&gt;brotherOf&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Male&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Person&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;siblingOf&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td class="tg-7zrl"&gt;childInLawOf&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Person&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Person&lt;/td&gt;
+    &lt;td class="tg-0lax"&gt;hasRelationshipWith&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td class="tg-7zrl"&gt;childOf&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Person&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Person&lt;/td&gt;
+    &lt;td class="tg-0lax"&gt;hasRelationshipWith&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td class="tg-7zrl"&gt;closeFriendOf&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Person&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Person&lt;/td&gt;
+    &lt;td class="tg-0lax"&gt;hasRelationshipWith&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td class="tg-7zrl"&gt;colleagueOf&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Person&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Person&lt;/td&gt;
+    &lt;td class="tg-0lax"&gt;hasRelationshipWith&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td class="tg-7zrl"&gt;cousinOf&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Person&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Person&lt;/td&gt;
+    &lt;td class="tg-0lax"&gt;hasRelationshipWith&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td class="tg-7zrl"&gt;daughterInLawOf&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Female&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Person&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;childInLawOf&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td class="tg-7zrl"&gt;daughterOf&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Female&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Person&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;childOf&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td class="tg-7zrl"&gt;engagedTo&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Person&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Person&lt;/td&gt;
+    &lt;td class="tg-0lax"&gt;hasRelationshipWith&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td class="tg-7zrl"&gt;fatherInLaw&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Male&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Person&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;parentInLaw&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td class="tg-7zrl"&gt;fatherOf&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Male&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Person&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;parentOf&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td class="tg-7zrl"&gt;friendOf&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Person&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Person&lt;/td&gt;
+    &lt;td class="tg-0lax"&gt;hasRelationshipWith&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td class="tg-7zrl"&gt;grandchildOf&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Person&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Person&lt;/td&gt;
+    &lt;td class="tg-0lax"&gt;hasRelationshipWith&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td class="tg-7zrl"&gt;granddaughterOf&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Female&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Person&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;grandchildOf&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td class="tg-7zrl"&gt;grandfatherOf&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Male&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Person&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;grandparentOf&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td class="tg-7zrl"&gt;grandmotherOf&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Female&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Person&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;grandparentOf&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td class="tg-7zrl"&gt;grandparentOf&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Person&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Person&lt;/td&gt;
+    &lt;td class="tg-0lax"&gt;hasRelationshipWith&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td class="tg-7zrl"&gt;grandsonOf&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Male&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Person&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;grandchildOf&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td class="tg-7zrl"&gt;husbandOf&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Male&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Person&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;spouseOf&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td class="tg-7zrl"&gt;lifePartnerOf&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Person&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Person&lt;/td&gt;
+    &lt;td class="tg-0lax"&gt;hasRelationshipWith&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td class="tg-7zrl"&gt;livesWith&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Person&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Person&lt;/td&gt;
+    &lt;td class="tg-0lax"&gt;hasRelationshipWith&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td class="tg-7zrl"&gt;motherInLaw&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Female&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Person&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;parentInLaw&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td class="tg-7zrl"&gt;motherOf&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Female&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Person&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;parentOf&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td class="tg-7zrl"&gt;nephewOf&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Male&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Person&lt;/td&gt;
+    &lt;td class="tg-0lax"&gt;hasRelationshipWith&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td class="tg-7zrl"&gt;nieceOf&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Female&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Person&lt;/td&gt;
+    &lt;td class="tg-0lax"&gt;hasRelationshipWith&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td class="tg-7zrl"&gt;parentInLaw&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Person&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Person&lt;/td&gt;
+    &lt;td class="tg-0lax"&gt;hasRelationshipWith&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td class="tg-7zrl"&gt;parentOf&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Person&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Person&lt;/td&gt;
+    &lt;td class="tg-0lax"&gt;hasRelationshipWith&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td class="tg-7zrl"&gt;siblingOf&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Person&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Person&lt;/td&gt;
+    &lt;td class="tg-0lax"&gt;hasRelationshipWith&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td class="tg-7zrl"&gt;sisterOf&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Female&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Person&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;siblingOf&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td class="tg-7zrl"&gt;sonInLawOf&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Male&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Person&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;childInLawOf&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td class="tg-7zrl"&gt;sonOf&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Male&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Person&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;childOf&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td class="tg-7zrl"&gt;spouseOf&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Person&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Person&lt;/td&gt;
+    &lt;td class="tg-0lax"&gt;hasRelationshipWith&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td class="tg-7zrl"&gt;stepfatherOf&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Male&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Person&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;stepparentOf&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td class="tg-7zrl"&gt;stepmotherOf&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Female&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Person&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;stepparentOf&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td class="tg-7zrl"&gt;stepparentOf&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Person&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Person&lt;/td&gt;
+    &lt;td class="tg-0lax"&gt;hasRelationshipWith&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td class="tg-7zrl"&gt;uncleOf&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Male&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Person&lt;/td&gt;
+    &lt;td class="tg-0lax"&gt;hasRelationshipWith&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td class="tg-7zrl"&gt;wifeOf&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Female&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Person&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;spouseOf&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td class="tg-7zrl"&gt;worksWith&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Person&lt;/td&gt;
+    &lt;td class="tg-7zrl"&gt;Person&lt;/td&gt;
+    &lt;td class="tg-0lax"&gt;hasRelationshipWith&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;</dc:description>
+    <dc:title xml:lang="en">Person Ontology</dc:title>
+    <j.1:coversRequirements xml:lang="en">When were a person born?</j.1:coversRequirements>
+    <owl:imports rdf:resource="https://w3id.org/MON/action.owl"/>
+    <owl:imports rdf:resource="https://w3id.org/MON/spatial.owl"/>
+    <owl:imports rdf:resource="https://w3id.org/MON/time.owl"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/MON/person.owl#cousinOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#SymmetricProperty"/>
+    <rdfs:label xml:lang="en">cousin of</rdfs:label>
+    <rdfs:subPropertyOf rdf:resource="https://w3id.org/MON/person.owl#hasRelationshipWith"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/MON/person.owl#spouseOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#SymmetricProperty"/>
+    <rdfs:label xml:lang="en">spouse of</rdfs:label>
+    <rdfs:domain rdf:resource="https://w3id.org/MON/person.owl#Person"/>
+    <rdfs:range rdf:resource="https://w3id.org/MON/person.owl#Person"/>
+    <rdfs:subPropertyOf rdf:resource="https://w3id.org/MON/person.owl#hasRelationshipWith"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/MON/person.owl#lastName">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">last name</rdfs:label>
+    <rdfs:domain rdf:resource="https://w3id.org/MON/person.owl#Person"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/MON/person.owl#Male">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://w3id.org/MON/person.owl#Sex"/>
+    <rdfs:label xml:lang="en">Male</rdfs:label>
+    <rdfs:subClassOf rdf:nodeID="n30d5f4631326403eb2da8709c3249729b2"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/MON/person.owl#Person"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/MON/person.owl#parentInLaw">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">parent in law of</rdfs:label>
+    <rdfs:subPropertyOf rdf:resource="https://w3id.org/MON/person.owl#hasRelationshipWith"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/MON/person.owl#sisterOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">sister of</rdfs:label>
+    <rdfs:domain rdf:resource="https://w3id.org/MON/person.owl#Female"/>
+    <rdfs:subPropertyOf rdf:resource="https://w3id.org/MON/person.owl#siblingOf"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/MON/person.owl#nephewOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">nephew of</rdfs:label>
+    <rdfs:domain rdf:resource="https://w3id.org/MON/person.owl#Male"/>
+    <rdfs:range rdf:resource="https://w3id.org/MON/person.owl#Person"/>
+    <rdfs:subPropertyOf rdf:resource="https://w3id.org/MON/person.owl#hasRelationshipWith"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/MON/person.owl#stepfatherOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">stepfather of</rdfs:label>
+    <rdfs:comment xml:lang="en">Mother's spouse</rdfs:comment>
+    <rdfs:domain rdf:resource="https://w3id.org/MON/person.owl#Male"/>
+    <rdfs:subPropertyOf rdf:resource="https://w3id.org/MON/person.owl#stepparentOf"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/MON/person.owl#siblingOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#SymmetricProperty"/>
+    <rdfs:label xml:lang="en">sibling of</rdfs:label>
+    <rdfs:domain rdf:resource="https://w3id.org/MON/person.owl#Person"/>
+    <rdfs:range rdf:resource="https://w3id.org/MON/person.owl#Person"/>
+    <rdfs:subPropertyOf rdf:resource="https://w3id.org/MON/person.owl#hasRelationshipWith"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/MON/person.owl#auntOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">aunt of</rdfs:label>
+    <rdfs:domain rdf:resource="https://w3id.org/MON/person.owl#Female"/>
+    <rdfs:range rdf:resource="https://w3id.org/MON/person.owl#Person"/>
+    <rdfs:subPropertyOf rdf:resource="https://w3id.org/MON/person.owl#hasRelationshipWith"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/MON/person.owl#brotherOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">brother of</rdfs:label>
+    <rdfs:domain rdf:resource="https://w3id.org/MON/person.owl#Male"/>
+    <rdfs:subPropertyOf rdf:resource="https://w3id.org/MON/person.owl#siblingOf"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/MON/person.owl#hasBirthPlace">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">has birth place</rdfs:label>
+    <rdfs:comment xml:lang="en">It is used to connect a Person with a town where he/she was born.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://w3id.org/MON/person.owl#Person"/>
+    <rdfs:range rdf:resource="https://w3id.org/MON/spatial.owl#City"/>
+    <rdfs:subPropertyOf rdf:resource="https://w3id.org/MON/spatial.owl#hasPlace"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/MON/person.owl#grandchildOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">grandchild of</rdfs:label>
+    <rdfs:domain rdf:resource="https://w3id.org/MON/person.owl#Person"/>
+    <rdfs:range rdf:resource="https://w3id.org/MON/person.owl#Person"/>
+    <rdfs:subPropertyOf rdf:resource="https://w3id.org/MON/person.owl#hasRelationshipWith"/>
+    <owl:inverseOf rdf:resource="https://w3id.org/MON/person.owl#grandparentOf"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/MON/person.owl#personalHomepage">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">personal homepage</rdfs:label>
+    <rdfs:domain rdf:resource="https://w3id.org/MON/person.owl#Person"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#anyURI"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/MON/person.owl#sonInLawOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">son in law of</rdfs:label>
+    <rdfs:domain rdf:resource="https://w3id.org/MON/person.owl#Male"/>
+    <rdfs:subPropertyOf rdf:resource="https://w3id.org/MON/person.owl#childInLawOf"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n30d5f4631326403eb2da8709c3249729b4">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/MON/person.owl#hasGender"/>
+    <owl:someValuesFrom rdf:resource="https://w3id.org/MON/person.owl#Sex"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n30d5f4631326403eb2da8709c3249729b8">
+    <rdf:first rdf:resource="https://w3id.org/MON/person.owl#Female"/>
+    <rdf:rest rdf:nodeID="n30d5f4631326403eb2da8709c3249729b9"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/MON/person.owl#worksWith">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#SymmetricProperty"/>
+    <rdfs:label xml:lang="en">works with</rdfs:label>
+    <rdfs:domain rdf:resource="https://w3id.org/MON/person.owl#Person"/>
+    <rdfs:range rdf:resource="https://w3id.org/MON/person.owl#Person"/>
+    <rdfs:subPropertyOf rdf:resource="https://w3id.org/MON/person.owl#hasRelationshipWith"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n30d5f4631326403eb2da8709c3249729b3">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/MON/spatial.owl#hasResidence"/>
+    <owl:someValuesFrom rdf:resource="https://w3id.org/MON/spatial.owl#Residence"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n30d5f4631326403eb2da8709c3249729b2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:hasValue rdf:resource="https://w3id.org/MON/person.owl#Male"/>
+    <owl:onProperty rdf:resource="https://w3id.org/MON/person.owl#hasGender"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/MON/person.owl#grandfatherOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">grandfather of</rdfs:label>
+    <rdfs:domain rdf:resource="https://w3id.org/MON/person.owl#Male"/>
+    <rdfs:subPropertyOf rdf:resource="https://w3id.org/MON/person.owl#grandparentOf"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/MON/person.owl#daughterOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">daughter of</rdfs:label>
+    <rdfs:domain rdf:resource="https://w3id.org/MON/person.owl#Female"/>
+    <rdfs:subPropertyOf rdf:resource="https://w3id.org/MON/person.owl#childOf"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/MON/person.owl#motherOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">mother of</rdfs:label>
+    <rdfs:domain rdf:resource="https://w3id.org/MON/person.owl#Female"/>
+    <rdfs:subPropertyOf rdf:resource="https://w3id.org/MON/person.owl#parentOf"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/MON/person.owl#childInLawOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">child in law of</rdfs:label>
+    <rdfs:comment xml:lang="en">A spouse of one's child.</rdfs:comment>
+    <rdfs:subPropertyOf rdf:resource="https://w3id.org/MON/person.owl#hasRelationshipWith"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/MON/person.owl#nieceOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">niece of</rdfs:label>
+    <rdfs:domain rdf:resource="https://w3id.org/MON/person.owl#Female"/>
+    <rdfs:range rdf:resource="https://w3id.org/MON/person.owl#Person"/>
+    <rdfs:subPropertyOf rdf:resource="https://w3id.org/MON/person.owl#hasRelationshipWith"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n30d5f4631326403eb2da8709c3249729b5">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:resource="https://w3id.org/MON/spatial.owl#City"/>
+    <owl:onProperty rdf:resource="https://w3id.org/MON/person.owl#hasBirthPlace"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/MON/person.owl#sonOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">son of</rdfs:label>
+    <rdfs:domain rdf:resource="https://w3id.org/MON/person.owl#Male"/>
+    <rdfs:subPropertyOf rdf:resource="https://w3id.org/MON/person.owl#childOf"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/MON/person.owl#granddaughterOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">granddaughter of</rdfs:label>
+    <rdfs:domain rdf:resource="https://w3id.org/MON/person.owl#Female"/>
+    <rdfs:subPropertyOf rdf:resource="https://w3id.org/MON/person.owl#grandchildOf"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/MON/spatial.owl#hasResidence">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">has residence</rdfs:label>
+    <rdfs:domain rdf:resource="https://w3id.org/MON/person.owl#Person"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/MON/person.owl#firstName">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">first name</rdfs:label>
+    <rdfs:domain rdf:resource="https://w3id.org/MON/person.owl#Person"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/MON/person.owl#childOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">child of</rdfs:label>
+    <rdfs:domain rdf:resource="https://w3id.org/MON/person.owl#Person"/>
+    <rdfs:range rdf:resource="https://w3id.org/MON/person.owl#Person"/>
+    <rdfs:subPropertyOf rdf:resource="https://w3id.org/MON/person.owl#hasRelationshipWith"/>
+    <owl:inverseOf rdf:resource="https://w3id.org/MON/person.owl#parentOf"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/MON/person.owl#motherInLaw">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">mother in law of</rdfs:label>
+    <rdfs:comment xml:lang="en">A mother-in-law is the mother of a person's spouse.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://w3id.org/MON/person.owl#Female"/>
+    <rdfs:subPropertyOf rdf:resource="https://w3id.org/MON/person.owl#parentInLaw"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/MON/person.owl#grandmotherOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">grandmother of</rdfs:label>
+    <rdfs:domain rdf:resource="https://w3id.org/MON/person.owl#Female"/>
+    <rdfs:subPropertyOf rdf:resource="https://w3id.org/MON/person.owl#grandparentOf"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/MON/spatial.owl#SpatialThing">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/schemas/cpannotationschema.owl#relatedCPs">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/MON/spatial.owl#hasPlace">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n30d5f4631326403eb2da8709c3249729b6">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:resource="https://w3id.org/MON/spatial.owl#City"/>
+    <owl:onProperty rdf:resource="https://w3id.org/MON/person.owl#hasHometown"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/schemas/cpannotationschema.owl#coversRequirements">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/MON/spatial.owl#Residence">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/MON/spatial.owl#City">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+</rdf:RDF>
